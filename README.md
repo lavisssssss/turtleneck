@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Turtleneck Coach
 
-## Getting Started
+웹캠 기반 거북목 자세 교정 웹앱입니다. 모든 자세 분석은 브라우저에서 처리됩니다.
 
-First, run the development server:
+## 기술 스택
+
+- Next.js (App Router)
+- TypeScript
+- Tailwind CSS
+## 실행
+
+```bash
+npm install
+npm run dev
+```
+
+브라우저에서 [http://localhost:3000](http://localhost:3000) 을 엽니다.
+
+## 현재 상태: 5단계 (실시간 자세 분석)
+
+- **Start Camera** → MediaPipe 로드 → **300ms 간격** detect
+- 거북목 지수·목 각도·overlay·5초 지속 시 경고
+- CPU delegate · 카메라 중지 시 모델·루프 해제
+
+### 사용
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+정면 앉은 자세 · 밝은 조명 권장.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 메모리 이슈 시
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`src/config/features.ts`에서 `postureDetect: false`로 되돌리기.
 
-## Learn More
+## 권장 환경
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Chrome / Edge 최신 버전
+- HTTPS 또는 `localhost` (카메라 API 요구)
+- 상반신이 보이도록 정면 앉은 자세, 밝은 조명
